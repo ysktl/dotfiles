@@ -23,6 +23,7 @@
     terraform
     podman
     podman-compose
+    podman-tui
     go-task
     nerd-fonts.go-mono
     nerd-fonts.hack
