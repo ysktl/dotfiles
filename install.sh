@@ -63,9 +63,9 @@ git clone https://github.com/ysktl/nvim.git ~/.config/nvim/
 echo "ja_JP.UTF-8 UTF-8" | sudo tee /etc/locale.gen
 sudo locale-gen
 fc-cache -fv
-curl -fsSL https://herdr.dev/install.sh | sh
 cargo install --locked zellij
 npm add --global nx
+curl -fsSL https://d2lang.com/install.sh | sh -s --
 
 # LSP, fmt, linter
 npm install -g '@tsrx/language-server' js-beautify markdownlint-cli2 prettier @fsouza/prettierd tombi bash-language-server
