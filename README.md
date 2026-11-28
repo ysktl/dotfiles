@@ -10,3 +10,7 @@
 ### For ArchLinux
 
 - Refer to the [Arch Install Document](./install-arch.md)
+
+## If you want to pull & update the local dotfiles
+
+- `chezmoi update -v`
