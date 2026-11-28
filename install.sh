@@ -30,10 +30,11 @@ if [ "$ID" == "debian" ]; then
     echo 'unqualified-search-registries = ["docker.io"]' | sudo tee /etc/containers/registries.conf
   fi
 elif [ "$ID" == "arch" ]; then
-  sudo pacman -S --noconfirm git vim github-cli base-devel
+  sudo pacman -S --noconfirm git github-cli vim zsh base-devel noctalia-shell make cmake fcitx5-im fcitx5-mozc noto-fonts-cjk wl-clipboard luarocks
   git clone https://aur.archlinux.org/paru.git
   cd paru && makepkg -si
-  paru -S --noconfirm neovim noctalia-shell zsh rustup ghostty zed helium-browser-bin yazi lazygit fcitx5-im fcitx5-mozc noto-fonts-cjk wl-clipboard jujutsu lazyjj
+  paru -S --noconfirm fzf ripgrep neovim lazygit yazi rustup go mise openssh ansible opentofu terraform podman podman-compose podman-tui go-task jujutsu lazyjj
+  paru -S --noconfirm ghostty tabby orca-ide-bin apparmor openshell-bin zed helium-browser-bin lightpanda-bin
 elif [ "$ID" == "opensuse-tumbleweed" ]; then
   sudo zypper addrepo https://download.opensuse.org/repositories/home:itachi_re/openSUSE_Tumbleweed/home:itachi_re.repo
   sudo zypper refresh
@@ -65,7 +66,9 @@ sudo locale-gen
 fc-cache -fv
 cargo install --locked zellij
 npm add --global nx
+# AI
 curl -fsSL https://d2lang.com/install.sh | sh -s --
+curl -fsSL https://claude.ai/install.sh | bash
 
 # LSP, fmt, linter
 npm install -g '@tsrx/language-server' js-beautify markdownlint-cli2 prettier @fsouza/prettierd tombi bash-language-server
