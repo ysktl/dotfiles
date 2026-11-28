@@ -67,7 +67,6 @@ echo "ja_JP.UTF-8 UTF-8" | sudo tee /etc/locale.gen
 sudo locale-gen
 fc-cache -fv
 cargo install --locked zellij
-npm add --global nx
 # AI
 curl -fsSL https://d2lang.com/install.sh | sh -s --
 curl -fsSL https://claude.ai/install.sh | bash
