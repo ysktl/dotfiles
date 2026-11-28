@@ -53,17 +53,28 @@ echo "Finished initializing."
 
 echo "Starting common packages installation..."
 
-curl -fsSL https://raw.githubusercontent.com/Giammarco-Ferranti/deja/main/install.sh | sh
-bash -c "$(curl --fail --show-error --silent --location https://raw.githubusercontent.com/zdharma-continuum/zinit/HEAD/scripts/install.sh)"
-curl -sS https://starship.rs/install.sh | sh
-chsh -s $(command -v zsh)
+# zsh
+if ! command -v zsh >/dev/null 2>&1; then
+  curl -fsSL https://raw.githubusercontent.com/Giammarco-Ferranti/deja/main/install.sh | sh
+  bash -c "$(curl --fail --show-error --silent --location https://raw.githubusercontent.com/zdharma-continuum/zinit/HEAD/scripts/install.sh)"
+  curl -sS https://starship.rs/install.sh | sh
+  chsh -s $(command -v zsh)
+  zsh
+  exit
+fi
+
 rustup default nightly
 curl -L --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/cargo-bins/cargo-binstall/main/install-from-binstall-release.sh | bash
 curl https://mise.run | sh
 # When install failed, run: `mise self-update`
 mise use -g node npm bun pnpm yarn viteplus deno uv pkl k9s turbo nub aube
-git clone https://github.com/ysktl/nvim.git ~/.config/nvim/
+
+# nvim
+if [ ! -d "$HOME/.config/nvim/" ]; then
+  git clone https://github.com/ysktl/nvim.git ~/.config/nvim/
+fi
 echo "ja_JP.UTF-8 UTF-8" | sudo tee /etc/locale.gen
+
 sudo locale-gen
 fc-cache -fv
 cargo install --locked zellij
