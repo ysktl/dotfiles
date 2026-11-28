@@ -35,7 +35,7 @@ elif [ "$ID" == "arch" ]; then
     git clone https://aur.archlinux.org/paru.git
     cd paru && makepkg -si
   fi
-  paru -Syu --noconfirm fzf ripgrep neovim lazygit yazi rust go mise ansible opentofu terraform podman podman-compose podman-tui go-task jujutsu lazyjj
+  paru -Syu --noconfirm fzf ripgrep neovim lazygit yazi rustup go mise ansible opentofu terraform podman podman-compose podman-tui go-task jujutsu lazyjj
   paru -Syu --noconfirm ghostty tabby orca-ide-bin apparmor openshell-bin zed helium-browser-bin lightpanda-bin
 elif [ "$ID" == "opensuse-tumbleweed" ]; then
   sudo zypper addrepo https://download.opensuse.org/repositories/home:itachi_re/openSUSE_Tumbleweed/home:itachi_re.repo
