@@ -63,9 +63,8 @@ export PATH="$HOME/.local/share/coursier/bin:$PATH"
 # JDK
 export JAVA_HOME=/usr/lib/jvm/temurin-25-jdk-amd64
 
-# opencode
-export PATH=/home/ysktl/.opencode/bin:$PATH
-
+# kilocode
+export PATH=/home/ysktl/.kilo/bin:$PATH
 
 ### Added by Zinit's installer
 if [[ ! -f $HOME/.local/share/zinit/zinit.git/zinit.zsh ]]; then

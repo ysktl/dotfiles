@@ -81,6 +81,7 @@ cargo install --locked zellij
 # AI
 curl -fsSL https://d2lang.com/install.sh | sh -s --
 curl -fsSL https://claude.ai/install.sh | bash
+curl -fsSL https://kilo.ai/cli/install | bash
 
 # LSP, fmt, linter
 npm install -g '@tsrx/language-server' js-beautify markdownlint-cli2 prettier @fsouza/prettierd tombi bash-language-server
