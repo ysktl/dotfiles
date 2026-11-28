@@ -2,11 +2,35 @@
 
 ## BIOS
 - `archinstall`
-    - 日本のミラーサーバーを指定
-    - パーティションはext4
-    - niri, sddm を選択
+    - `Mirrors and repositories`
+        - 日本のミラーサーバーを指定
+    - `Disk configuration`
+        - デフォルトのまま
+        - パーティションはext4
+    - `Hostname`
+        - ysktl
+    - `Authentication`
+        - ルートパスワードを設定
+        - ユーザーを追加
+    - `Profile`
+        - `Type`
+            - `Desktop`
+                - niri
+                    - seatd
+        - `Greeter`
+            - sddm
+    - `Network Configuration`
+        - デフォルトで設定
 
 ## Install
+
+### chezmoi
+
+1. `sudo pacman -S chezmoi`
+2. `sh -c "$(curl -fsLS get.chezmoi.io)" -- init --apply ysktl`
+3. `chezmoi cd`
+4. `chmod 777 ./install.sh`
+5. `./install.sh`
 
 ### bootloader
 

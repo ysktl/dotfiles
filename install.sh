@@ -30,11 +30,11 @@ if [ "$ID" == "debian" ]; then
     echo 'unqualified-search-registries = ["docker.io"]' | sudo tee /etc/containers/registries.conf
   fi
 elif [ "$ID" == "arch" ]; then
-  sudo pacman -S --noconfirm git github-cli vim zsh base-devel noctalia-shell make cmake fcitx5-im fcitx5-mozc noto-fonts-cjk wl-clipboard luarocks
+  sudo pacman -Syu --noconfirm git github-cli vim zsh base-devel noctalia make cmake fcitx5-im fcitx5-mozc noto-fonts-cjk wl-clipboard luarocks
   git clone https://aur.archlinux.org/paru.git
   cd paru && makepkg -si
-  paru -S --noconfirm fzf ripgrep neovim lazygit yazi rustup go mise openssh ansible opentofu terraform podman podman-compose podman-tui go-task jujutsu lazyjj
-  paru -S --noconfirm ghostty tabby orca-ide-bin apparmor openshell-bin zed helium-browser-bin lightpanda-bin
+  paru -Syu --noconfirm fzf ripgrep neovim lazygit yazi rust go mise ansible opentofu terraform podman podman-compose podman-tui go-task jujutsu lazyjj
+  paru -Syu --noconfirm ghostty tabby orca-ide-bin apparmor openshell-bin zed helium-browser-bin lightpanda-bin
 elif [ "$ID" == "opensuse-tumbleweed" ]; then
   sudo zypper addrepo https://download.opensuse.org/repositories/home:itachi_re/openSUSE_Tumbleweed/home:itachi_re.repo
   sudo zypper refresh
