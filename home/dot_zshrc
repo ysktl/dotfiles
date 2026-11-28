@@ -6,6 +6,12 @@ if [[ ! -f $HOME/.local/share/zinit/zinit.git/zinit.zsh ]]; then
     command git clone https://github.com/zdharma-continuum/zinit "$HOME/.local/share/zinit/zinit.git"
 fi
 
+if [[ -r "$HOME/.local/share/deja/init.zsh" ]]; then
+  source "$HOME/.local/share/deja/init.zsh"
+else
+  eval "$(deja init zsh)"
+fi
+
 source "$HOME/.local/share/zinit/zinit.git/zinit.zsh"
 source "${ZINIT_HOME}/zinit.zsh"
 source "$HOME/.config/zsh/aliases.zsh"
