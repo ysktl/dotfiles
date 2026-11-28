@@ -31,8 +31,10 @@ if [ "$ID" == "debian" ]; then
   fi
 elif [ "$ID" == "arch" ]; then
   sudo pacman -Syu --noconfirm git github-cli vim zsh base-devel noctalia make cmake fcitx5-im fcitx5-mozc noto-fonts-cjk wl-clipboard luarocks
-  git clone https://aur.archlinux.org/paru.git
-  cd paru && makepkg -si
+  if ! command -v paru >/dev/null 2>&1; then
+    git clone https://aur.archlinux.org/paru.git
+    cd paru && makepkg -si
+  fi
   paru -Syu --noconfirm fzf ripgrep neovim lazygit yazi rust go mise ansible opentofu terraform podman podman-compose podman-tui go-task jujutsu lazyjj
   paru -Syu --noconfirm ghostty tabby orca-ide-bin apparmor openshell-bin zed helium-browser-bin lightpanda-bin
 elif [ "$ID" == "opensuse-tumbleweed" ]; then
