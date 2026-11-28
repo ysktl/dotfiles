@@ -12,10 +12,6 @@ source "${ZINIT_HOME}/zinit.zsh"
 # syntax highlight
 zinit light zsh-users/zsh-syntax-highlighting
 
-# autosuggestions
-zinit ice wait"0" lucid depth=1 pick"deja.plugin.zsh"
-zinit light Giammarco-Ferranti/deja
-
 # completions
 zinit light zsh-users/zsh-completions
 
