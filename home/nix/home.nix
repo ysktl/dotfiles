@@ -15,7 +15,6 @@
     yazi
     rustup
     go
-    uv
     mise
     openssh
     ansible
