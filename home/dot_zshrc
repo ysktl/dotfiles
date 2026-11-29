@@ -58,9 +58,6 @@ export PATH="$HOME/.local/share/coursier/bin:$PATH"
 # JDK
 export JAVA_HOME=/usr/lib/jvm/temurin-25-jdk-amd64
 
-# kilocode
-export PATH="$HOME/.kilo/bin:$PATH"
-
 # Startship
 eval "$(starship init zsh)"
 
