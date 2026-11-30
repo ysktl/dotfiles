@@ -182,7 +182,7 @@ binds {
     Mod+T hotkey-overlay-title="Open a Terminal: tabby" { spawn "tabby"; }
     Mod+Y hotkey-overlay-title="Open a Terminal: ghostty" { spawn "ghostty"; }
     Mod+G hotkey-overlay-title="Open orca" { spawn "orca-ide"; }
-    Mod+B hotkey-overlay-title="Open Default Browser" { spawn "helium-browser"; }
+    Mod+B hotkey-overlay-title="Open Default Browser" { spawn "zen-browser"; }
     Mod+C hotkey-overlay-title="Run Editor" { spawn "zeditor"; }
 
     Super+Alt+S allow-when-locked=true hotkey-overlay-title=null { spawn-sh "pkill orca || exec orca"; }
