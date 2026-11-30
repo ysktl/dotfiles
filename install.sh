@@ -78,10 +78,12 @@ echo "ja_JP.UTF-8 UTF-8" | sudo tee /etc/locale.gen
 sudo locale-gen
 fc-cache -fv
 cargo install --locked zellij
+
 # AI
 curl -fsSL https://d2lang.com/install.sh | sh -s --
 curl -fsSL https://claude.ai/install.sh | bash
 curl -fsSL https://chatgpt.com/codex/install.sh | sh
+npm install -g @withgraphite/graphite-cli@stable
 
 # LSP, fmt, linter
 npm install -g '@tsrx/language-server' js-beautify markdownlint-cli2 prettier @fsouza/prettierd tombi bash-language-server
