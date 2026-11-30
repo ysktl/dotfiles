@@ -112,24 +112,33 @@ mise use -g aqua:LuaLS/lua-language-server
 
 # Nerd fonts
 
-fonts_list=("Go-Mono" "Hack" "JetbrainsMono")
-select font_name in "${fonts_list[@]}" "Quit";
-  do
-    if [ "$(command -v curl)" ]; then
-      if [ -n "$font_name" ]; then
-        echo "https://github.com/ryanoasis/nerd-fonts/releases/latest/download/$font_name.zip"
-        curl -OL "https://github.com/ryanoasis/nerd-fonts/releases/latest/download/$font_name.zip"
-        echo "creating fonts folder: ${HOME}/.fonts"
-        mkdir -p  "$HOME/.fonts"
-        echo "unzip the $font_name.zip"
-        unzip "$font_name.zip" -d "$HOME/.fonts/$font_name/"
-        fc-cache -fv
-      fi
-    else
-      echo "curl command not found."
-      exit 127
-    fi
-  done
+fonts_list=("Go-Mono" "Hack" "JetBrainsMono")
+font_dir="${HOME}/.fonts"
+work_dir="$(mktemp -d)"
+
+# スクリプト終了時（正常終了・エラー・中断時）に作業ディレクトリを削除
+cleanup() {
+  rm -rf "$work_dir"
+}
+trap cleanup EXIT
+
+mkdir -p "$font_dir"
+
+for font_name in "${fonts_list[@]}"; do
+  zip_url="https://github.com/ryanoasis/nerd-fonts/releases/latest/download/${font_name}.zip"
+  zip_path="${work_dir}/${font_name}.zip"
+  dest_dir="${font_dir}/${font_name}"
+
+  echo "Downloading: $zip_url"
+  curl -fL "$zip_url" -o "$zip_path"
+
+  echo "Unzipping $font_name.zip to $dest_dir"
+  mkdir -p "$dest_dir"
+  unzip -qo "$zip_path" -d "$dest_dir"
+done
+
+echo "Updating font cache..."
+fc-cache -fv
 
 echo "All installation completed."
 exit 0
