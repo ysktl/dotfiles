@@ -179,8 +179,9 @@ window-rule {
 binds {
     Mod+Shift+Slash { show-hotkey-overlay; }
 
-    Mod+T hotkey-overlay-title="Open a Terminal: ghostty" { spawn "ghostty"; }
-    Mod+D hotkey-overlay-title="Run an Noctalia Launcher" { spawn-sh "qs -c noctalia-shell ipc call launcher toggle"; }
+    Mod+T hotkey-overlay-title="Open a Terminal: tabby" { spawn "tabby"; }
+    Mod+Y hotkey-overlay-title="Open a Terminal: ghostty" { spawn "ghostty"; }
+    Mod+G hotkey-overlay-title="Open orca" { spawn "orca-ide"; }
     Mod+B hotkey-overlay-title="Open Default Browser" { spawn "helium-browser"; }
     Mod+C hotkey-overlay-title="Run Editor" { spawn "zeditor"; }
 
