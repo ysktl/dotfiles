@@ -84,6 +84,8 @@ cargo install --locked zellij
 curl -fsSL https://d2lang.com/install.sh | sh -s --
 curl -fsSL https://claude.ai/install.sh | bash
 curl -fsSL https://chatgpt.com/codex/install.sh | sh
+curl -fsSL https://antigravity.google/cli/install.sh | bash
+curl -fsSL https://pi.dev/install.sh | sh
 npm install -g @withgraphite/graphite-cli@stable
 
 # LSP, fmt, linter
