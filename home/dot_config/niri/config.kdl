@@ -179,9 +179,9 @@ window-rule {
 binds {
     Mod+Shift+Slash { show-hotkey-overlay; }
 
-    // Mod+T hotkey-overlay-title="Open a Terminal: tabby" { spawn "tabby"; }
-    Mod+T hotkey-overlay-title="Open a Terminal: ghostty" { spawn "ghostty"; }
-    Mod+G hotkey-overlay-title="Open orca" { spawn "orca-ide"; }
+    Mod+T hotkey-overlay-title="Open a Terminal: tabby" { spawn "tabby"; }
+    Mod+G hotkey-overlay-title="Open a Terminal: ghostty" { spawn "ghostty"; }
+    Mod+O hotkey-overlay-title="Open orca" { spawn "orca-ide"; }
     Mod+B hotkey-overlay-title="Open Default Browser" { spawn "zen-browser"; }
     Mod+C hotkey-overlay-title="Run Editor" { spawn "zeditor"; }
 
@@ -200,7 +200,7 @@ binds {
     XF86MonBrightnessUp allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "+10%"; }
     XF86MonBrightnessDown allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "10%-"; }
 
-    Mod+O repeat=false { toggle-overview; }
+    Mod+Shift+O repeat=false { toggle-overview; }
     Mod+Q repeat=false { close-window; }
 
     Mod+Left  { focus-column-left; }
