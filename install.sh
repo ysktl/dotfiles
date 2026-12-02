@@ -4,6 +4,7 @@ set -euo pipefail
 
 # Distro
 
+# shellcheck source=/dev/null
 source /etc/os-release
 
 echo "Initializing installation...."
@@ -58,7 +59,7 @@ if ! command -v zsh >/dev/null 2>&1; then
   curl -fsSL https://raw.githubusercontent.com/Giammarco-Ferranti/deja/main/install.sh | sh
   bash -c "$(curl --fail --show-error --silent --location https://raw.githubusercontent.com/zdharma-continuum/zinit/HEAD/scripts/install.sh)"
   curl -sS https://starship.rs/install.sh | sh
-  chsh -s $(command -v zsh)
+  chsh -s "$(command -v zsh)"
   zsh
   exit
 fi
