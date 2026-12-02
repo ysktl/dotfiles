@@ -5,6 +5,7 @@
 .config/ghostty/
 .config/niri/
 .config/noctalia/
+.config/tabby/
 
 {{    else if eq .chezmoi.osRelease.id "arch" }}
 
