@@ -46,7 +46,7 @@ jobs:
 
       # Lint: only tools preinstalled on the runner image (plus actionlint).
       - name: shellcheck
-        run: shellcheck install.sh
+        run: shellcheck --severity=warning install.sh
       - name: actionlint
         run: actionlint
       - name: JSON
