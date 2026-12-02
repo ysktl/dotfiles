@@ -1,0 +1,86 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["**.md"]
+  pull_request:
+    paths-ignore: ["**.md"]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  # Bumping a version also changes the cache key below.
+  ACTIONLINT_VERSION: 1.7.12
+  CHEZMOI_VERSION: 2.74.2
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Restore tool cache
+        id: tools
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.local/bin
+          key: tools-${{ runner.os }}-actionlint-${{ env.ACTIONLINT_VERSION }}-chezmoi-${{ env.CHEZMOI_VERSION }}
+
+      - name: Install tools (cache miss only)
+        if: steps.tools.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/.local/bin
+          curl -fsSL "https://github.com/rhysd/actionlint/releases/download/v${ACTIONLINT_VERSION}/actionlint_${ACTIONLINT_VERSION}_linux_amd64.tar.gz" \
+            | tar -xz -C ~/.local/bin actionlint
+          sh -c "$(curl -fsSL https://get.chezmoi.io)" -- -b ~/.local/bin -t "v${CHEZMOI_VERSION}"
+
+      - run: echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      # Lint: only tools preinstalled on the runner image (plus actionlint).
+      - name: shellcheck
+        run: shellcheck --severity=warning install.sh
+      - name: actionlint
+        run: actionlint
+      - name: JSON
+        run: jq empty home/dot_config/noctalia/*.json
+      - name: TOML
+        run: python3 -c 'import sys, tomllib; [tomllib.load(open(f, "rb")) for f in sys.argv[1:]]' home/dot_config/starship.toml
+      - name: YAML
+        run: yq '.' home/Taskfile.yml > /dev/null
+
+      # Render chezmoi templates for each distro by overriding .chezmoi.osRelease.id.
+      - name: chezmoi templates
+        run: |
+          set -euo pipefail
+          tmp="$(mktemp -d)"
+          touch "$tmp/chezmoi.toml"
+
+          cm() {
+            local id="$1"; shift
+            chezmoi --source="$GITHUB_WORKSPACE" --destination="$tmp/home-$id" \
+              --config="$tmp/chezmoi.toml" --persistent-state="$tmp/state-$id.boltdb" \
+              --override-data "{\"chezmoi\":{\"osRelease\":{\"id\":\"$id\"}}}" "$@"
+          }
+          has()    { grep -qxF "$2" <<<"$1" || { echo "::error::$id: expected '$2' to be managed"; exit 1; }; }
+          hasnt()  { ! grep -qxF "$2" <<<"$1" || { echo "::error::$id: expected '$2' to be ignored"; exit 1; }; }
+
+          for id in debian arch opensuse-tumbleweed fedora void; do
+            echo "::group::$id"
+            managed="$(cm "$id" managed)"
+            echo "$managed"
+            cm "$id" apply --dry-run --force
+            case "$id" in
+              debian) has "$managed" nix;  hasnt "$managed" .config/niri; hasnt "$managed" .config/ghostty ;;
+              arch)   hasnt "$managed" nix; has "$managed" .config/niri ;;
+              *)      hasnt "$managed" nix; hasnt "$managed" .config/niri ;;
+            esac
+            echo "::endgroup::"
+          done
