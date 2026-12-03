@@ -33,7 +33,6 @@
     cmake-format
     pgformatter
     luarocks
-    grok-build
   ];
   
   home.stateVersion = "26.11";
