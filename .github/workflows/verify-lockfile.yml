@@ -1,0 +1,36 @@
+# Fails when .github/workflows/actions.lock is out of sync with the workflows,
+# or when a locked pin no longer verifies upstream.
+#
+# Rerun `gh actions-lock` after touching any `uses:` and commit the lockfile
+# with the workflow change. The weekly run catches a tag that upstream
+# re-pointed after the pin was recorded.
+name: Verify lockfile
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      # Runs `gh actions-lock --verify` at the CLI version this tag pins.
+      # GITHUB_TOKEN reads public actions and this repository, which is all
+      # the workflows here need.
+      - uses: github/gh-actions-lock@verify/v0.5.1

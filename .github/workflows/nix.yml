@@ -20,9 +20,9 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@v7.0.1
 
-      - uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
+      - uses: cachix/install-nix-action@v32.1.0
         with:
           github_access_token: ${{ github.token }}
 
@@ -33,13 +33,13 @@ jobs:
       # flake.lock is gitignored. Caching it pins the inputs for up to a week, so
       # cache hits need no GitHub API calls to resolve nixos-unstable / home-manager.
       - name: Restore flake.lock
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        uses: actions/cache@v6.1.0
         with:
           path: home/nix/flake.lock
           key: flake-lock-${{ hashFiles('home/nix/flake.nix') }}-${{ steps.week.outputs.week }}
 
       - name: Restore Nix store
-        uses: nix-community/cache-nix-action@7df957e333c1e5da7721f60227dbba6d06080569 # v7.0.2
+        uses: nix-community/cache-nix-action@v7.0.2
         with:
           primary-key: nix-${{ runner.os }}-${{ hashFiles('home/nix/flake.nix', 'home/nix/home.nix') }}-${{ steps.week.outputs.week }}
           restore-prefixes-first-match: nix-${{ runner.os }}-
