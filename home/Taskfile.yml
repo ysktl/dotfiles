@@ -1,28 +1,23 @@
 version: '3'
-
 tasks:
   default:
     cmds:
       - task --list-all
     silent: true
-
   nim:
     vars:
       NIM_IMAGE: docker.io/nimlang/nim:latest
     cmds:
       - podman run -it -v "$(pwd)":/usr/src/app {{.NIM_IMAGE}}
-
   nix:
     vars:
       NIX_IMAGE: docker.io/nixos/nix:latest
     cmds:
       - podman run -it -v "$(pwd)":/usr/src/app {{.NIX_IMAGE}}
-
   _create_gentoo_volume:
     internal: true
     cmds:
       - podman volume inspect gentoo_portage > /dev/null 2>&1 || podman volume create gentoo_portage
-
   gentoo:
     vars:
       GENTOO_PORTAGE_IMAGE: docker.io/gentoo/portage:latest
@@ -32,19 +27,16 @@ tasks:
     cmds:
       - podman run -v gentoo_portage:/var/db/repos/gentoo {{.GENTOO_PORTAGE_IMAGE}}
       - podman run -it -v gentoo_portage:/var/db/repos/gentoo {{.GENTOO_STAGE3_IMAGE}} /bin/bash
-
   slackware:
     vars:
       SLACKWARE_IMAGE: docker.io/sclemons/slackware:latest
     cmds:
       - podman run -it -v "$(pwd)":/usr/src/app {{.SLACKWARE_IMAGE}}
-
   kali:
     vars:
       KALI_IMAGE: docker.io/kalilinux/kali-rolling:latest
     cmds:
       - podman run -it -v "$(pwd)":/usr/src/app {{.KALI_IMAGE}}
-
   trivy:
     desc: Scan container image
     summary: |
@@ -53,31 +45,34 @@ tasks:
       TRIVY_IMAGE: docker.io/aquasec/trivy:latest
     cmds:
       - podman run {{.TRIVY_IMAGE}} image {{.CLI_ARGS}}
-
   k6:
     desc: Load test website with script.js
     vars:
       K6_IMAGE: docker.io/grafana/k6:latest
     cmds:
       - podman run --rm -u $(id -u) -v "$(pwd)":/app -w /app -i {{.K6_IMAGE}} run - <script.js
-
   mockserver:start:
     desc: Start mockserver at http://localhost:1080/mockserver/dashboard
     vars:
       MOCKSERVER_IMAGE: docker.io/mockserver/mockserver:latest
     cmds:
       - podman run -d --rm --name mockserver -p 1080:1080 {{.MOCKSERVER_IMAGE}}
-
   mockserver:stop:
     desc: Stop mockserver
     vars:
       MOCKSERVER_IMAGE: docker.io/mockserver/mockserver:latest
     cmds:
       - podman stop mockserver
-
   mailpit:
     vars:
       MAILPIT_IMAGE: docker.io/axllent/mailpit:latest
     cmds:
       - podman run -it --rm {{.MAILPIT_IMAGE}}
-
+  ffmpeg:
+    desc: mp4 convert to faststart-mp4
+    requires:
+    vars:
+      - INPUT
+      - OUTPUT
+    cmds:
+      - ffmpeg -i "{{.INPUT}}" -c copy -movflags +faststart "{{.OUTPUT}}"
