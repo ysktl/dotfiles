@@ -96,7 +96,7 @@ curl -fsSL https://claude.ai/install.sh | bash
 curl -fsSL https://chatgpt.com/codex/install.sh | sh
 curl -fsSL https://antigravity.google/cli/install.sh | bash
 curl -fsSL https://pi.dev/install.sh | sh
-npm install -g @withgraphite/graphite-cli@stable
+npm install snyk -g
 
 # LSP, fmt, linter
 npm install -g '@tsrx/language-server' js-beautify markdownlint-cli2 prettier @fsouza/prettierd tombi bash-language-server
