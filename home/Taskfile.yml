@@ -76,3 +76,7 @@ tasks:
       - OUTPUT
     cmds:
       - ffmpeg -i "{{.INPUT}}" -c copy -movflags +faststart "{{.OUTPUT}}"
+  translate:
+    desc: Translate with local Plasmo
+    cmds:
+      - ollama run hf.co/pfnet/plamo-3-translate-31b-GGUF:Q4_K_M
