@@ -68,14 +68,6 @@ tasks:
       MAILPIT_IMAGE: docker.io/axllent/mailpit:latest
     cmds:
       - podman run -it --rm {{.MAILPIT_IMAGE}}
-  ffmpeg:
-    desc: mp4 convert to faststart-mp4
-    requires:
-    vars:
-      - INPUT
-      - OUTPUT
-    cmds:
-      - ffmpeg -i "{{.INPUT}}" -c copy -movflags +faststart "{{.OUTPUT}}"
   translate:
     desc: Translate with local Plasmo
     cmds:
