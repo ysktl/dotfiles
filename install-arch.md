@@ -8,8 +8,6 @@
   - `Disk configuration`
     - デフォルトのまま
     - パーティションはext4
-  - `Hostname`
-    - ysktl
   - `Authentication`
     - ルートパスワードを設定
     - ユーザーを追加
