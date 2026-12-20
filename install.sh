@@ -43,8 +43,10 @@ if [ "$ID" == "debian" ]; then
 elif [ "$ID" == "arch" ]; then
   sudo pacman -Syu --noconfirm git github-cli vim zsh base-devel noctalia make cmake fcitx5-im fcitx5-mozc noto-fonts-cjk wl-clipboard luarocks
   if ! command -v paru >/dev/null 2>&1; then
-    git clone https://aur.archlinux.org/paru.git
-    cd paru && makepkg -si
+    paru_build_dir="$(mktemp -d)"
+    git clone https://aur.archlinux.org/paru.git "$paru_build_dir/paru"
+    (cd "$paru_build_dir/paru" && makepkg -si --noconfirm)
+    rm -rf "$paru_build_dir"
   fi
   paru -Syu --noconfirm fzf ripgrep neovim lazygit yazi rustup go mise ansible opentofu terraform podman podman-compose podman-tui go-task jujutsu lazyjj
   paru -Syu --noconfirm ghostty tabby orca-ide-bin apparmor openshell-bin zed zen-browser-bin lightpanda-bin agent-browser-bin
