@@ -74,13 +74,20 @@ echo "Finished initializing."
 echo "Starting common packages installation..."
 
 # zsh
-if ! command -v zsh >/dev/null 2>&1; then
+# The distro step above already installs zsh itself, so guard each piece on its own.
+if [ ! -x "$HOME/.local/bin/deja" ]; then
   curl -fsSL https://raw.githubusercontent.com/Giammarco-Ferranti/deja/main/install.sh | sh
-  bash -c "$(curl --fail --show-error --silent --location https://raw.githubusercontent.com/zdharma-continuum/zinit/HEAD/scripts/install.sh)"
-  curl -sS https://starship.rs/install.sh | sh
-  chsh -s "$(command -v zsh)"
-  zsh
-  exit
+fi
+if [ ! -f "$HOME/.local/share/zinit/zinit.git/zinit.zsh" ]; then
+  # NO_EDIT: chezmoi manages .zshrc, which already loads zinit.
+  NO_EDIT=1 NO_TUTORIAL=1 bash -c "$(curl --fail --show-error --silent --location https://raw.githubusercontent.com/zdharma-continuum/zinit/HEAD/scripts/install.sh)"
+fi
+if ! command -v starship >/dev/null 2>&1; then
+  curl -fsSL https://starship.rs/install.sh | sh -s -- -y
+fi
+login_shell="$(getent passwd "$(id -un)" | cut -d: -f7)"
+if [ "${login_shell##*/}" != "zsh" ]; then
+  sudo chsh -s "$(command -v zsh)" "$(id -un)"
 fi
 
 rustup default nightly
@@ -164,6 +171,6 @@ done
 echo "Updating font cache..."
 fc-cache -fv
 
-echo "All installation completed."
+echo "All installation completed. Log in again to start using zsh."
 exit 0
 
