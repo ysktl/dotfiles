@@ -41,14 +41,21 @@ if [ "$ID" == "debian" ]; then
     echo 'unqualified-search-registries = ["docker.io"]' | sudo tee /etc/containers/registries.conf
   fi
 elif [ "$ID" == "arch" ]; then
-  sudo pacman -Syu --noconfirm git github-cli vim zsh base-devel noctalia make cmake fcitx5-im fcitx5-mozc noto-fonts-cjk wl-clipboard luarocks
+  # rust conflicts with rustup, and --noconfirm answers "no" to removing it, which aborts the install.
+  if [ "$(pacman -Qq rust 2>/dev/null)" == "rust" ]; then
+    sudo pacman -Rdd --noconfirm rust
+  fi
+  # libatomic: required by mise's prebuilt node binary.
+  sudo pacman -Syu --noconfirm git github-cli vim zsh base-devel noctalia make cmake fcitx5-im fcitx5-mozc noto-fonts-cjk wl-clipboard luarocks rustup libatomic
+  # Building paru needs cargo, which rustup only provides once a toolchain is set.
+  rustup default nightly
   if ! command -v paru >/dev/null 2>&1; then
     paru_build_dir="$(mktemp -d)"
     git clone https://aur.archlinux.org/paru.git "$paru_build_dir/paru"
     (cd "$paru_build_dir/paru" && makepkg -si --noconfirm)
     rm -rf "$paru_build_dir"
   fi
-  paru -Syu --noconfirm fzf ripgrep neovim lazygit yazi rustup go mise ansible opentofu terraform podman podman-compose podman-tui go-task jujutsu lazyjj
+  paru -Syu --noconfirm fzf ripgrep neovim lazygit yazi go mise ansible opentofu terraform podman podman-compose podman-tui go-task jujutsu lazyjj
   paru -Syu --noconfirm ghostty tabby orca-ide-bin apparmor openshell-bin zed zen-browser-bin lightpanda-bin agent-browser-bin
 elif [ "$ID" == "opensuse-tumbleweed" ]; then
   sudo zypper addrepo https://download.opensuse.org/repositories/home:itachi_re/openSUSE_Tumbleweed/home:itachi_re.repo
@@ -81,6 +88,8 @@ curl -L --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/cargo-
 curl https://mise.run | sh
 # When install failed, run: `mise self-update`
 mise use -g node npm bun pnpm yarn viteplus deno uv pkl k9s turbo nub aube
+# This script never activates mise, so put its shims on PATH for the npm/uv calls below.
+export PATH="$HOME/.local/share/mise/shims:$PATH"
 
 # nvim
 if [ ! -d "$HOME/.config/nvim/" ]; then
