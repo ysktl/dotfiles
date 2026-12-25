@@ -87,7 +87,7 @@ rustup default nightly
 curl -L --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/cargo-bins/cargo-binstall/main/install-from-binstall-release.sh | bash
 curl https://mise.run | sh
 # When install failed, run: `mise self-update`
-mise use -g node npm bun pnpm yarn viteplus deno uv pkl k9s turbo nub aube
+mise use -g node npm bun pnpm yarn uv pkl k9s turbo nub aube
 # This script never activates mise, so put its shims on PATH for the npm/uv calls below.
 export PATH="$HOME/.local/share/mise/shims:$PATH"
 
